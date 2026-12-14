@@ -1,3 +1,4 @@
+import ProjectGallery from '../projects/ProjectGallery';
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ExternalLink, Play } from 'lucide-react';
@@ -151,6 +152,7 @@ function ProjectDetail({ project, onBack }: { project: ProjectData; onBack: () =
           </motion.a>
         ))}
       </motion.div>
+      <ProjectGallery projectId={project.id} />
     </motion.div>
   );
 }

@@ -1,3 +1,4 @@
+import ProjectGallery from '../components/projects/ProjectGallery';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ExternalLink, FolderOpen } from 'lucide-react';
 import { desktopProjects, desktopSectionDescriptions, getProjectDemoLinks, type DesktopProject } from './desktopData';
@@ -47,6 +48,7 @@ function ProjectDetail({ project, onBack }: { project: DesktopProject; onBack: (
           </a>
         ))}
       </div>
+      <ProjectGallery projectId={project.id} />
     </motion.div>
   );
 }

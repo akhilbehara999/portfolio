@@ -15,6 +15,10 @@ export const projectImages: Record<string, ProjectImage[]> = {
     image('eye-connections.webp', 'Connections · Demo data', 'Eye Showcase connections page with example member profiles and requests'),
     image('eye-messages.webp', 'Messaging · Demo data', 'Eye Showcase messaging page with an example conversation and attachments'),
   ],
+  filegym: [
+    image('filegym-home.webp', 'FileGym home · Flutter test run', 'FileGym home screen from the running app, showing its file tools'),
+    image('filegym-workspace.webp', 'Workspace tools · Flutter test run', 'FileGym Workspace showing Compression Hub, Image Resizer, and Image to PDF'),
+  ],
   'break-the-game': [
     image('break-level.webp', 'Gameplay · Extended room', 'Black-and-white Break the Game level with platforms and touch controls'),
     image('break-controls.webp', 'Gameplay · Control settings', 'Break the Game controls menu with running and jump height settings'),

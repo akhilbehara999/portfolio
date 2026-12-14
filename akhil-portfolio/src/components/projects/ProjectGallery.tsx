@@ -42,7 +42,7 @@ export default function ProjectGallery({ projectId }: { projectId: string }) {
   }
 
   return (
-    <section className="project-gallery" aria-label="Project gallery">
+    <section className="project-gallery" data-project={projectId} aria-label="Project gallery">
       <div className="project-gallery-header">
         <h3>Project gallery</h3>
         <div className="project-gallery-controls">

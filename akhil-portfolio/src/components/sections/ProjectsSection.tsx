@@ -19,7 +19,7 @@ function ProjectList({ onSelect }: { onSelect: (project: ProjectData) => void })
           tabIndex={0}
           onClick={() => onSelect(project)}
           onKeyDown={(event) => {
-            if (event.key === 'Enter' || event.key === ' ') {
+            if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
               event.preventDefault();
               onSelect(project);
             }
@@ -57,7 +57,7 @@ function ProjectList({ onSelect }: { onSelect: (project: ProjectData) => void })
                   href={project.demo}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`Open ${project.title} live demo`}
+                  aria-label={`Open ${project.title}: ${project.demoLabel ?? 'Live Demo'}`}
                   onClick={(event) => event.stopPropagation()}
                 >
                   <ExternalLink size={16} strokeWidth={1.8} aria-hidden="true" />
@@ -67,6 +67,15 @@ function ProjectList({ onSelect }: { onSelect: (project: ProjectData) => void })
           </div>
         </motion.article>
       ))}
+      <a
+        className="project-link-button project-link-source"
+        href="https://github.com/akhilbehara999?tab=repositories"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span><SiGithub size={18} aria-hidden="true" />More projects on GitHub</span>
+        <ExternalLink size={16} strokeWidth={1.8} aria-hidden="true" />
+      </a>
     </motion.div>
   );
 }

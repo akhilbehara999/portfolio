@@ -292,13 +292,12 @@ export function HomeScreen({ onExplore, theme, onToggleTheme }: { onExplore: () 
       </motion.header>
 
       <motion.section className="hero-panel shimmer" custom={0.1} variants={reveal} data-testid="hero-intro">
-        <div className="eyebrow">HELLO, USER</div>
+        <div className="eyebrow">AI &amp; DATA SCIENCE STUDENT</div>
         <h1 className="hero-title">
-          I&apos;m <span>Akhil</span>
+          Hi, I&apos;m <span>Akhil Behara.</span>
         </h1>
-        <div className="hero-role">AI · Data Science · Engineering</div>
         <p className="hero-copy">
-          Building AI-powered applications, workflow automation systems, and data analytics solutions.
+          I build web apps, Android tools, Godot games, and data automations.
         </p>
       </motion.section>
 

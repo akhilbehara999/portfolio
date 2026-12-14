@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { ExternalLink, FolderOpen } from 'lucide-react';
-import { desktopProjects, desktopSectionDescriptions, desktopSkillGroups, getProjectDemoLinks, type DesktopProject } from './desktopData';
+import { desktopProjects, desktopSectionDescriptions, getProjectDemoLinks, type DesktopProject } from './desktopData';
 import { workspaceCards, type SectionId } from '../components/WorkspaceScreen';
+import { skillGroups } from '../components/sections/SkillsSection';
 
 type DetailPanelContent = 'welcome' | 'section-info' | 'project-detail';
 
@@ -24,7 +25,7 @@ function ProjectDetail({ project, onBack }: { project: DesktopProject; onBack: (
   return (
     <motion.div className="desktop-detail-view" initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -5 }} transition={{ duration: 0.25 }}>
       <button type="button" className="desktop-detail-back" onClick={onBack}>← All Projects</button>
-      <div className="desktop-detail-project-heading"><h2>{project.title}</h2><span className="desktop-project-status desktop-project-status-complete">{project.status}</span></div>
+      <div className="desktop-detail-project-heading"><h2>{project.title}</h2><span className={`desktop-project-status ${project.status === 'Completed' ? 'desktop-project-status-complete' : 'project-status-progress'}`}>{project.status}</span></div>
       <div className="desktop-detail-divider" />
       <PanelLabel>TECH STACK</PanelLabel>
       <div className="desktop-detail-tags">{project.tech.map((tag) => <span key={tag}>{tag}</span>)}</div>
@@ -99,7 +100,7 @@ function SectionInfo({ sectionId, onSelectProject }: { sectionId: SectionId; onS
       {sectionId === 'skills' ? (
         <>
           <PanelLabel>SKILL GROUPS</PanelLabel>
-          <div className="desktop-skill-groups">{desktopSkillGroups.map((group, index) => <span key={group}>{group}<b>{[4, 10, 7][index]} skills</b></span>)}</div>
+          <div className="desktop-skill-groups">{skillGroups.map(({ label, skills }) => <span key={label}>{label}<b>{skills.length} skills</b></span>)}</div>
         </>
       ) : null}
       {sectionId === 'education' ? (

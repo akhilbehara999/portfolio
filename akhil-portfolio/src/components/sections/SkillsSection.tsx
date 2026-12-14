@@ -1,85 +1,65 @@
 import { motion } from 'framer-motion';
+import { BarChart3, Bot, Bug, FileSpreadsheet, Funnel, Plug, TestTube, Workflow } from 'lucide-react';
 import {
-  BarChart3,
-} from 'lucide-react';
-import {
-  SiC,
-  SiAnthropic,
-  SiClaude,
-  SiGit,
-  SiGithub,
-  SiJavascript,
-  SiGooglegemini,
-  SiModelcontextprotocol,
-  SiMysql,
-  SiMongodb,
-  SiPandas,
-  SiPostgresql,
-  SiPostman,
-  SiPython,
-  SiSupabase,
-  SiTypescript,
+  SiDart, SiExpress, SiFlutter, SiGit, SiGithub, SiGodotengine, SiJavascript, SiMysql,
+  SiNextdotjs, SiNodedotjs, SiPandas, SiPostgresql, SiPostman, SiPython, SiReact,
+  SiStreamlit, SiSupabase, SiTailwindcss, SiTypescript, SiVercel,
 } from 'react-icons/si';
-import { VscVscode } from 'react-icons/vsc';
-import type { IconType } from 'react-icons';
 
-type Skill = {
-  label: string;
-  icon: IconType;
-  color: string;
-};
-
-type SkillGroup = {
-  label: string;
-  skills: Skill[];
-};
-
-const skillGroups: SkillGroup[] = [
+export const skillGroups = [
   {
-    label: 'LANGUAGES',
+    label: 'AI & Automation',
+    skills: [
+      { label: 'AI-assisted development', icon: Bot, color: '#AA2222' },
+      { label: 'LLM API integration', icon: Plug, color: '#AA2222' },
+      { label: 'Workflow automation', icon: Workflow, color: '#AA2222' },
+    ],
+  },
+  {
+    label: 'Web Development',
+    skills: [
+      { label: 'JavaScript', icon: SiJavascript, color: '#9B7000' },
+      { label: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
+      { label: 'React', icon: SiReact, color: '#087EA4' },
+      { label: 'Next.js', icon: SiNextdotjs, color: '#737373' },
+      { label: 'Tailwind CSS', icon: SiTailwindcss, color: '#087EA4' },
+      { label: 'Node.js', icon: SiNodedotjs, color: '#43853D' },
+      { label: 'Express', icon: SiExpress, color: '#737373' },
+      { label: 'REST APIs', icon: SiPostman, color: '#D8531E' },
+      { label: 'PostgreSQL', icon: SiPostgresql, color: '#4169E1' },
+      { label: 'Supabase', icon: SiSupabase, color: '#148257' },
+    ],
+  },
+  {
+    label: 'Android & Game Development',
+    skills: [
+      { label: 'Flutter', icon: SiFlutter, color: '#087EA4' },
+      { label: 'Dart', icon: SiDart, color: '#0175C2' },
+      { label: 'Godot 4', icon: SiGodotengine, color: '#478CBF' },
+      { label: 'GDScript', icon: SiGodotengine, color: '#478CBF' },
+    ],
+  },
+  {
+    label: 'Data & BI',
     skills: [
       { label: 'Python', icon: SiPython, color: '#3776AB' },
-      { label: 'JavaScript', icon: SiJavascript, color: '#F7DF1E' },
-      { label: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
-      { label: 'C', icon: SiC, color: '#A8B9CC' },
-    ],
-  },
-  {
-    label: 'AI & LLMS',
-    skills: [
-      { label: 'Claude API', icon: SiClaude, color: '#D97757' },
-      { label: 'Gemini API', icon: SiGooglegemini, color: '#4285F4' },
-      { label: 'OpenAI API', icon: SiAnthropic, color: '#10A37F' },
-      { label: 'MCP', icon: SiModelcontextprotocol, color: '#6B4FBB' },
-      { label: 'Prompt Engineering', icon: SiClaude, color: '#D97757' },
-      { label: 'Model Evaluation', icon: SiAnthropic, color: '#C15F3C' },
-    ],
-  },
-  {
-    label: 'DATA & ANALYTICS',
-    skills: [
       { label: 'SQL', icon: SiMysql, color: '#4479A1' },
-      { label: 'PostgreSQL', icon: SiPostgresql, color: '#4169E1' },
-      { label: 'MongoDB', icon: SiMongodb, color: '#47A248' },
-      { label: 'Pandas', icon: SiPandas, color: '#150458' },
-      { label: 'Tableau', icon: BarChart3, color: '#E97627' },
-      { label: 'EDA', icon: BarChart3, color: '#C85A10' },
-      { label: 'Statistical Analysis', icon: BarChart3, color: '#AA2222' },
+      { label: 'Pandas', icon: SiPandas, color: '#7054AA' },
+      { label: 'Streamlit', icon: SiStreamlit, color: '#C53746' },
+      { label: 'Excel', icon: FileSpreadsheet, color: '#217346' },
+      { label: 'Power BI', icon: BarChart3, color: '#9B7000' },
+      { label: 'Tableau', icon: BarChart3, color: '#3263B0' },
+      { label: 'Data cleaning and validation', icon: Funnel, color: '#7054AA' },
     ],
   },
   {
-    label: 'TOOLS & AUTOMATION',
+    label: 'Development Tools & Practices',
     skills: [
-      { label: 'Git', icon: SiGit, color: '#F05032' },
+      { label: 'Git', icon: SiGit, color: '#E44C30' },
       { label: 'GitHub', icon: SiGithub, color: '#181717' },
-      { label: 'Supabase', icon: SiSupabase, color: '#3ECF8E' },
-      { label: 'REST APIs', icon: SiPostman, color: '#FF6C37' },
-      { label: 'Postman', icon: SiPostman, color: '#FF6C37' },
-      { label: 'VS Code', icon: VscVscode, color: '#007ACC' },
-      { label: 'ETL Pipelines', icon: SiPandas, color: '#150458' },
-      { label: 'Data Validation', icon: SiPostman, color: '#FF6C37' },
-      { label: 'Workflow Automation', icon: SiSupabase, color: '#3ECF8E' },
-      { label: 'Error Handling', icon: SiPostman, color: '#FF6C37' },
+      { label: 'Vercel', icon: SiVercel, color: '#737373' },
+      { label: 'Debugging', icon: Bug, color: '#AA2222' },
+      { label: 'Testing', icon: TestTube, color: '#148257' },
     ],
   },
 ];

@@ -14,9 +14,3 @@ export const desktopSectionDescriptions: Record<SectionId, string> = {
   education: 'Academic background, degree coursework, and technical training milestones.',
   certificates: 'Verified technical certifications, virtual experience programs, and credentials.',
 };
-
-export const desktopSkillGroups: string[] = [
-  'Programming & Core',
-  'AI, ML & Data Analytics',
-  'Tools & Infrastructure',
-];

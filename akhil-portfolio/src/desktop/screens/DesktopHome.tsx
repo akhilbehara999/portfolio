@@ -73,10 +73,9 @@ export default function DesktopHome({ theme, onExplore }: DesktopHomeProps) {
       data-testid="desktop-screen-home"
     >
       <section className="desktop-home-intro">
-        <span className="desktop-eyebrow">HELLO, USER</span>
-        <h1>I&apos;m Akhil Behara.</h1>
-        <h2>I build with Data, AI &amp; Code.</h2>
-        <p>Turning data into decisions and ideas into working systems.</p>
+        <span className="desktop-eyebrow">AI &amp; DATA SCIENCE STUDENT</span>
+        <h1>Hi, I&apos;m Akhil Behara.</h1>
+        <p>I build web apps, Android tools, Godot games, and data automations.</p>
         <div className="desktop-stat-chips">
           <span><strong>6+</strong> Projects</span>
           <span><strong>3</strong> Semesters</span>
